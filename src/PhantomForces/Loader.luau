@@ -7,7 +7,7 @@ local Players = game:GetService("Players")
 repeat task.wait(0.25) until Players.LocalPlayer
 local LocalPlayer = Players.LocalPlayer
 
-local MainPath = "https://raw.githubusercontent.com/nikoladhima/PhantomWare/refs/heads/main/src/PhantomForces/src/Main.luau"
+local MainPath = "https://raw.githubusercontent.com/codernikola/PhantomWare/refs/heads/main/src/PhantomForces/src/Main.luau"
 local OldFolder, Folder = "NikoletoScripts/PhantomWare/", "NikoletoScripts/PhantomWare/PhantomForces/"
 for _,Path in ipairs({"NikoletoScripts", OldFolder, Folder, Folder .. "Configs", Folder .. "Cache", Folder .. "Sounds"}) do
     if not isfolder(Path) then
