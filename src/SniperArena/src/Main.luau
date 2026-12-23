@@ -23,8 +23,8 @@ local Debris = game:GetService("Debris")
 local LocalPlayer = Players.LocalPlayer
 local Camera = workspace.CurrentCamera
 
-local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/nikoladhima/PhantomWare/refs/heads/main/src/SniperArena/src/libs/UI.luau"))()
-local ImDrawing = loadstring(game:HttpGet("https://raw.githubusercontent.com/nikoladhima/PhantomWare/refs/heads/main/src/SniperArena/src/libs/ImDrawing.luau"))()
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/codernikola/PhantomWare/refs/heads/main/src/SniperArena/src/libs/UI.luau"))()
+local ImDrawing = loadstring(game:HttpGet("https://raw.githubusercontent.com/codernikola/PhantomWare/refs/heads/main/src/SniperArena/src/libs/ImDrawing.luau"))()
 
 local function ns__hooktablefunction(Table, Index, Replacement)
 	local Original = Table[Index]
