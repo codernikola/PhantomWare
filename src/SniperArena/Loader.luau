@@ -99,4 +99,4 @@ if not Success then
 end
 
 Shared.ns__PhantomWare__Modules = Modules
-loadstring(game:HttpGet("https://raw.githubusercontent.com/nikoladhima/PhantomWare/refs/heads/main/src/SniperArena/src/Main.luau"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/codernikola/PhantomWare/refs/heads/main/src/SniperArena/src/Main.luau"))()
