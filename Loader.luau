@@ -794,7 +794,7 @@ LoadButton.Activated:Connect(function()
 
         LoadButton.Text = "Loading..."
         Tween(LoadButton, 0.12, {TextTransparency = 0}, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
-        loadstring(game:HttpGet("https://raw.githubusercontent.com/nikoladhima/PhantomWare/refs/heads/main/src/" .. string.gsub(GameData[Selected].Name, " ", "") .. "/Loader.luau"))()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/codernikola/PhantomWare/refs/heads/main/src/" .. string.gsub(GameData[Selected].Name, " ", "") .. "/Loader.luau"))()
     end)
 end)
 
