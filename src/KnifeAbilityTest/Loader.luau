@@ -26,7 +26,7 @@ end
 
 local function LoadScript(Path, CurrentFileName, ...)
 	local Success, Result = xpcall(function(...)
-		return loadstring(game:HttpGet("https://raw.githubusercontent.com/nikoladhima/PhantomWare/refs/heads/main/src/KnifeAbilityTest/" .. Path), Path)(...)
+		return loadstring(game:HttpGet("https://raw.githubusercontent.com/codernikola/PhantomWare/refs/heads/main/src/KnifeAbilityTest/" .. Path), Path)(...)
 	end, function(Error)
 		return debug.traceback("LoadScript Error: " .. tostring(Error), 2)
 	end, ...)
