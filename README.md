@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > If you encounter bugs or need support, join the Discord server: https://discord.gg/DsGCKtxxE
 
-- Phantom Forces & Knife Ability Test (KAT)
+- Knife Ability Test (KAT), Phantom Forces & Sniper Arena
 
 ## 🔌Shortened Script
 ```lua
