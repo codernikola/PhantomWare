@@ -3986,7 +3986,7 @@ SettingsTab:AddButton({
 	Text = "Reload Script",
 	Func = function()
 		Unload()
-		print([[ // Reloading PhantomWare KAT || Made by nikoleto scripts - github.com/nikoladhima \\ --]])
+		print([[ // Reloading PhantomWare KAT || Made by nikoleto scripts - github.com/codernikola \\ --]])
 		NikoletoScripts.LoadScript("Loader.luau", "Main.luau")
 	end
 })
@@ -3995,13 +3995,13 @@ SettingsTab:AddButton({
 	Text = "Unload Script",
 	Func = function()
 		Unload()
-		print([[ // Unloaded PhantomWare KAT || Made by nikoleto scripts - github.com/nikoladhima \\ --]])
+		print([[ // Unloaded PhantomWare KAT || Made by nikoleto scripts - github.com/codernikola \\ --]])
 	end
 })
 
 UI:Notify({
 	Title = "[[ PhantomWare ]]",
-	Description = "Loaded Knife Ability Test successfully || Made by nikoleto scripts - github.com/nikoladhima",
+	Description = "Loaded Knife Ability Test successfully || Made by nikoleto scripts - github.com/codernikola",
 	Time = 3.5
 })
 
