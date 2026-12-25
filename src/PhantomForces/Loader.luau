@@ -136,7 +136,7 @@ task.delay(0.35, function()
 
     for _ = 1, 3 do
         if pcall(TeleportService.Teleport, TeleportService, game.PlaceId) then
-            return
+            return true
         end
         task.wait(0.35)
     end
