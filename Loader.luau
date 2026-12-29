@@ -9,7 +9,7 @@
     ▒▒▒▒▒        ▒▒▒▒ ▒▒▒▒▒  ▒▒▒▒▒▒▒▒ ▒▒▒▒ ▒▒▒▒▒    ▒▒▒▒▒   ▒▒▒▒▒▒  ▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒      ▒▒▒   ▒▒▒       ▒▒▒▒▒▒▒▒ ▒▒▒▒▒      ▒▒▒▒▒▒
 
     -- Made by Nikoleto Scripts, if you encounter issues, open a ticket in the Discord server.
-    GitHub: https://github.com/nikoladhima
+    GitHub: https://github.com/codernikola
     Discord: https://discord.gg/DsGCKtxxEN
 ]]
 
