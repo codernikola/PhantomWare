@@ -27,8 +27,8 @@ end})
 
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
-local Players = game:GetService("Players")
 local CoreGui = Protected[game:GetService("CoreGui")]
+local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
 
 local Config = {
@@ -52,7 +52,6 @@ local Config = {
 }
 
 local SideSize = Vector2.new(math.round(Config.Card.X * Config.SideScale), math.round(Config.Card.Y * Config.SideScale))
-
 local Presets = {
     Desktop = {Arrow = Vector2.new(40, 38), ArrowInset = 14, Close = 40, CloseIcon = 22, Discord = 28, Button = 40},
     Mobile = {Arrow = Vector2.new(42, 44), ArrowInset = 8, Close = 44, CloseIcon = 24, Discord = 36, Button = 44},
@@ -728,6 +727,99 @@ end
 local LoadButton = ActionButton("LoadButton", "Load", 1)
 local BackButton = ActionButton("BackToGamesButton", "Back to Games", 2)
 local Loading = false
+local ActiveLoadError
+local LoadSelectedGame
+
+local function DismissLoadError(OnDismissed)
+    local ErrorPopup = ActiveLoadError
+    if not ErrorPopup then
+        return
+    end
+
+    ActiveLoadError = nil
+    ErrorPopup.Popup.Interactable = false
+
+    local FadeOut = Tween(ErrorPopup.Popup, 0.14, {GroupTransparency = 1})
+    Tween(ErrorPopup.Stroke, 0.14, {Transparency = 1})
+    Tween(ErrorPopup.Overlay, 0.14, {BackgroundTransparency = 1})
+    FadeOut.Completed:Once(function()
+        ErrorPopup.Popup:Destroy()
+        ErrorPopup.Overlay:Destroy()
+
+        if OnDismissed and not Unloading then
+            OnDismissed()
+        end
+    end)
+end
+
+local function ShowLoadError(Reason)
+    local Overlay = Create("Frame", {
+        Name = "LoadErrorOverlay", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
+        BackgroundTransparency = 1, BorderSizePixel = 0, Active = true, ZIndex = 20,
+    }, Window)
+
+    local Popup = Create("CanvasGroup", {
+        Name = "LoadErrorPopup", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+        Size = UDim2.fromOffset(math.max(1, math.min(360, Window.Size.X.Offset - 32)), 175),
+        BackgroundColor3 = Colors.Window, BorderSizePixel = 0, GroupTransparency = 1, Active = true, ZIndex = 21,
+    }, Window)
+    Corner(Popup, 10)
+    local PopupStroke = Stroke(Popup, Colors.BorderSoft, 1, 1)
+    ActiveLoadError = {Overlay = Overlay, Popup = Popup, Stroke = PopupStroke}
+
+    Label({Text = "Load failed", Position = UDim2.fromOffset(16, 2), Size = UDim2.new(1, -32, 0, 30),
+        FontFace = Fonts.Medium, TextSize = 16, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 22,
+    }, Popup)
+    Divider(Popup, UDim2.fromOffset(0, 34)).ZIndex = 22
+
+    local ExecutorName = identifyexecutor and identifyexecutor() or tostring((getexecutorname and getexecutorname()))
+    Label({Text = "Failed to load script, Error: " .. tostring(Reason) .. "\nIf this issue persists, please make a ticket in the discord server immediately." .. "\ndiscord.gg/DsGCKtxxEN" .. (
+            if ExecutorName then " | " .. tostring(ExecutorName) else ""
+        ), Position = UDim2.fromOffset(16, 40), Size = UDim2.new(1, -32, 0, 80),
+        TextColor3 = Colors.Muted, TextSize = 14, TextWrapped = true, TextTruncate = Enum.TextTruncate.AtEnd,
+        TextXAlignment = Enum.TextXAlignment.Center, TextYAlignment = Enum.TextYAlignment.Center, ZIndex = 22,
+    }, Popup)
+
+    local TryAgainButton = Create("TextButton", {
+        Name = "TryAgainButton", Position = UDim2.new(0, 16, 1, -42),
+        Size = UDim2.new(0.5, -20, 0, 34), BackgroundColor3 = Colors.Panel, BorderSizePixel = 0,
+        Text = "Try again", TextSize = 14, FontFace = Fonts.Regular, TextColor3 = Colors.Muted,
+        AutoButtonColor = false, ZIndex = 22,
+    }, Popup)
+    Corner(TryAgainButton, 6)
+    BindHover(TryAgainButton, {
+        Fx(TryAgainButton, "BackgroundColor3", Colors.Panel, Colors.Panel, Colors.ButtonPress),
+        Fx(TryAgainButton, "TextColor3", Colors.Muted, Colors.Text),
+        Fx(Stroke(TryAgainButton, Colors.BorderSoft), "Color", Colors.BorderSoft, Colors.Border),
+    })
+
+    local CloseErrorButton = Create("TextButton", {
+        Name = "CloseErrorButton", Position = UDim2.new(0.5, 4, 1, -42),
+        Size = UDim2.new(0.5, -20, 0, 34), BackgroundColor3 = Colors.Panel, BorderSizePixel = 0,
+        Text = "Close", TextSize = 14, FontFace = Fonts.Regular, TextColor3 = Colors.Muted,
+        AutoButtonColor = false, ZIndex = 22,
+    }, Popup)
+    Corner(CloseErrorButton, 6)
+    BindHover(CloseErrorButton, {
+        Fx(CloseErrorButton, "BackgroundColor3", Colors.Panel, Colors.Panel, Colors.ButtonPress),
+        Fx(CloseErrorButton, "TextColor3", Colors.Muted, Colors.Text),
+        Fx(Stroke(CloseErrorButton, Colors.BorderSoft), "Color", Colors.BorderSoft, Colors.Border),
+    })
+
+    TryAgainButton.Activated:Connect(function()
+        DismissLoadError(function()
+            LoadSelectedGame()
+        end)
+    end)
+
+    CloseErrorButton.Activated:Connect(function()
+        DismissLoadError()
+    end)
+
+    Tween(Overlay, 0.14, {BackgroundTransparency = 0.45})
+    Tween(Popup, 0.14, {GroupTransparency = 0})
+    Tween(PopupStroke, 0.14, {Transparency = 0})
+end
 
 OpenDetails = function(Index)
     if DetailsOpen or Sliding or GameData[Index].ComingSoon then
@@ -778,25 +870,52 @@ BackButton.Activated:Connect(function()
     end
 end)
 
-LoadButton.Activated:Connect(function()
+LoadSelectedGame = function()
     if Loading then
         return
     end
 
+    local GameIndex = Selected
     Loading = true
     LoadButton.Interactable = false
 
     task.spawn(function()
         Tween(LoadButton, 0.1, {TextTransparency = 1}, Enum.EasingStyle.Sine, Enum.EasingDirection.Out).Completed:Wait()
-        if Unloading then
+        if Unloading or not DetailsOpen or Selected ~= GameIndex then
             return
         end
 
         LoadButton.Text = "Loading..."
         Tween(LoadButton, 0.12, {TextTransparency = 0}, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
-        loadstring(game:HttpGet("https://raw.githubusercontent.com/codernikola/PhantomWare/refs/heads/main/src/" .. string.gsub(GameData[Selected].Name, " ", "") .. "/Loader.luau"))()
+
+        local Success, Result = pcall(function()
+            if Unloading or not DetailsOpen or Selected ~= GameIndex then
+                return
+            end
+
+            local LoadScript, Error = loadstring(game:HttpGet("https://raw.githubusercontent.com/nikoladhima/PhantomWare/refs/heads/main/src/" .. string.gsub(
+                GameData[GameIndex].Name, " ", ""
+            ) .. "/Loader.luau"))
+
+            assert(LoadScript, Error)
+            LoadScript()
+        end)
+
+        if Unloading or not DetailsOpen or Selected ~= GameIndex then
+            return
+        end
+
+        if not Success then
+            Loading = false
+            LoadButton.Text = "Load"
+            LoadButton.TextTransparency = 0
+            LoadButton.Interactable = true
+            ShowLoadError(Result)
+        end
     end)
-end)
+end
+
+LoadButton.Activated:Connect(LoadSelectedGame)
 
 local Footer = Create("Frame", {
     Name = "Footer", Position = UDim2.new(0, 0, 1, -Config.Bar), Size = UDim2.new(1, 0, 0, Config.Bar),
